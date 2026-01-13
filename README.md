@@ -152,3 +152,10 @@ The tests cover:
 * Empty order prevention
 
 ---
+
+## Test Results
+
+<img width="1141" height="189" alt="image" src="https://github.com/user-attachments/assets/2e25f9cb-43a0-4d24-8001-c18447479892" />
+
+<img width="1919" height="917" alt="image" src="https://github.com/user-attachments/assets/99c48a0c-b004-445b-8fa6-ab58fe16d0f2" />
+
