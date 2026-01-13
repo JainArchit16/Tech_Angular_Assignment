@@ -1,27 +1,154 @@
-# ProductOrderAngular
+# Product Order List – Angular Assignment
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+This project is an Angular-based implementation of a simple product ordering interface.  
+The application allows users to select products with quantities, review their order, and listen to the order using text-to-speech.
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Tech Stack
 
-## Code scaffolding
+- Angular 17 (Standalone Components)
+- TypeScript
+- Tailwind CSS
+- Karma & Jasmine (Unit Testing)
+- VoiceRSS Text-to-Speech API
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+---
 
-## Build
+## Features
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Dynamic product selection grid
+- Quantity selection from 0 to 5
+- Automatic row creation when a valid product and quantity are selected
+- Maximum limit of 8 products
+- Validation for incomplete selections (product without quantity or vice versa)
+- Removal of incomplete rows on submission
+- Final order displayed in a second grid
+- Text-to-speech functionality to read the order aloud
+- Unit tests covering core business logic
 
-## Running unit tests
+---
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Application Flow
 
-## Running end-to-end tests
+1. Initially, one empty row is displayed with:
+   - “Choose Product”
+   - “Choose Quantity”
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+2. When both product and quantity are selected:
+   - The row is considered valid
+   - A new row appears automatically (up to 8 rows)
 
-## Further help
+3. The **ADD** button confirms the current row and enables the next entry.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+4. If the user reaches the maximum of 8 products:
+   - No new rows are added
+   - A message is displayed indicating the limit
+
+5. Clicking **Show Order**:
+   - Removes all incomplete rows
+   - Displays the final order in a second grid
+   - Prevents submission if no valid items exist
+
+6. Clicking **What is my Order?**:
+   - Reads the order aloud using text-to-speech
+
+---
+
+## Validations Implemented
+
+- Product and quantity must be selected together
+- Incomplete rows are flagged visually
+- Submission is blocked if no valid items are added
+- Maximum of 8 products enforced
+- User feedback provided without alerts or popups
+
+---
+
+## Project Structure
+
+```
+
+src/
+├── app/
+│   ├── app.component.ts
+│   ├── app.component.html
+│   ├── app.component.spec.ts
+│   └── speech.service.ts
+├── environments/
+│   └── environment.ts
+├── main.ts
+└── styles.css
+
+````
+
+---
+
+## Environment Configuration
+
+The VoiceRSS API key is stored using Angular environment configuration.
+
+### `src/environments/environment.ts`
+
+```ts
+export const environment = {
+  production: false,
+  VOICE_RSS_API_KEY: 'YOUR_API_KEY_HERE'
+};
+````
+
+> Note: The API key is not committed to public repositories.
+
+---
+
+## Running the Application
+
+### Prerequisites
+
+* Node.js (v18 or above)
+* Angular CLI 17+
+
+### Steps
+
+```bash
+npm install
+ng serve
+```
+
+Open in browser:
+
+```
+http://localhost:4200
+```
+
+---
+
+## Running Unit Tests
+
+Unit tests are written using Karma and Jasmine and focus on core business logic.
+
+### Run tests locally:
+
+```bash
+ng test
+```
+
+> Note:
+> Browser-based test runners require a local browser installation.
+> Cloud environments such as GitHub Codespaces may not support browser execution.
+
+---
+
+## Unit Test Coverage
+
+The tests cover:
+
+* Component initialization
+* Default state validation
+* Dynamic row addition logic
+* Product and quantity validation
+* Maximum product limit enforcement
+* Submission behavior
+* Empty order prevention
+
+---
